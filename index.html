@@ -1,61 +1,495 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171414"><title>Daniele Ribeiro | Nail Design</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171414">
+<title>Daniele Ribeiro | Nail Design</title>
 <style>
-:root{--bg:#f6f2ed;--ink:#211d1b;--muted:#857b72;--gold:#b58a4b;--dark:#191615;--line:#e8dfd5;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--dark);color:white}
+:root{
+  --bg:#f6f2ed;--ink:#211d1b;--muted:#857b72;--gold:#b58a4b;
+  --dark:#191615;--line:#e8dfd5;--white:#fff;
+  --green:#287b4c;--green-bg:#e8f4eb;--gold-bg:#f5ead8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--dark);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
 label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--dark);color:white;padding:26px 18px}.brand{font-family:Georgia,serif;color:#e0bd82;font-size:22px;line-height:1.25}.sub{color:#c2b5a6;font-size:11px;letter-spacing:2px;margin:8px 0 30px}
-nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;color:#ddd}nav button.active,nav button:hover{background:#302824;color:#e4c58f}
-main{padding:28px;max-width:1300px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:11px}.title{font:30px Georgia,serif;margin:5px 0 20px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}.metric{font:28px Georgia,serif;color:var(--gold);margin-top:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
-.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.pill{color:#8c672f;background:#f5ead8;padding:5px 9px;border-radius:30px;font-size:12px}
-.login{max-width:420px;margin:8vh auto;background:white;padding:28px;border-radius:18px;border:1px solid var(--line)}.login h1{font:27px Georgia,serif;color:var(--gold)}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{padding:18px}.sub{margin-bottom:12px}nav{display:flex;overflow:auto;gap:5px}nav button{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}main{padding:18px}.grid2{grid-template-columns:1fr}}
-@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.title{font-size:25px}}
-</style></head>
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+.side{background:var(--dark);color:white;padding:26px 18px}
+.brand{font-family:Georgia,serif;color:#e0bd82;font-size:22px;line-height:1.25}
+.sub{color:#c2b5a6;font-size:11px;letter-spacing:2px;margin:8px 0 30px}
+nav button{display:block;width:100%;text-align:left;margin:7px 0;background:transparent;color:#ddd}
+nav button.active,nav button:hover{background:#302824;color:#e4c58f}
+main{padding:28px;max-width:1300px;width:100%;margin:auto;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{color:var(--gold);letter-spacing:2px;font-size:11px}
+.title{font:30px Georgia,serif;margin:5px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px;min-width:0}
+.metric{font:28px Georgia,serif;color:var(--gold);margin-top:10px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+th{color:var(--muted)}
+.page{display:none}.page.active{display:block}
+.muted{color:var(--muted)}
+.pill{color:#8c672f;background:#f5ead8;padding:5px 9px;border-radius:30px;font-size:12px}
+.login{max-width:420px;margin:8vh auto;background:white;padding:28px;border-radius:18px;border:1px solid var(--line)}
+.login h1{font:27px Georgia,serif;color:var(--gold)}
+.login-actions{display:flex;gap:10px;margin-top:16px}
+.login-actions button{flex:1}
+.calendar-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.calendar-header h3{font:23px Georgia,serif;margin:0;text-transform:capitalize}
+.calendar-nav{display:flex;gap:7px}
+.calendar-nav button{padding:9px 13px;background:#302824}
+.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.calendar-weekdays div{text-align:center;color:var(--muted);font-size:12px;font-weight:bold;padding:8px 0}
+.calendar-day{min-width:0;min-height:66px;border:1px solid var(--line);border-radius:10px;background:#faf9f7;color:var(--ink);padding:7px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.calendar-day .day-number{font-size:15px;font-weight:bold}
+.calendar-day .day-status{font-size:10px}
+.calendar-day.available{background:var(--green-bg);border-color:#c5dfcc;color:#17683e}
+.calendar-day.booked{background:var(--gold-bg);border-color:#dfc28e;color:#815b24}
+.calendar-day.selected{outline:3px solid var(--dark);outline-offset:1px}
+.calendar-day.today .day-number{text-decoration:underline;text-underline-offset:3px}
+.calendar-day.other-month{opacity:.25}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:15px;font-size:12px;color:var(--muted)}
+.legend-item{display:flex;align-items:center;gap:6px}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+.dot-green{background:var(--green)}.dot-gold{background:var(--gold)}.dot-gray{background:#b8b0a8}
+.selected-day-panel{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.selected-day-panel h4{font:19px Georgia,serif;margin:0 0 12px}
+.appointment-item{padding:12px;background:#faf7f2;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.appointment-item strong{color:#8c672f}
+.empty-day{padding:13px;background:var(--green-bg);color:#17683e;border-radius:10px;font-size:13px}
+.calendar-add{background:var(--gold);margin-top:12px}
+.form-message{font-size:13px;margin-top:10px;color:var(--muted)}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}.side{padding:18px}
+  .sub{margin-bottom:12px}
+  nav{display:flex;overflow-x:auto;gap:5px}
+  nav button{white-space:nowrap;width:auto;flex:0 0 auto}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main{padding:18px}
+}
+@media(max-width:480px){
+  .cards{grid-template-columns:1fr 1fr}
+  .title{font-size:25px}
+  .calendar-panel{padding:12px}
+  .calendar-weekdays,.calendar-grid{gap:4px}
+  .calendar-day{min-height:55px;padding:5px 1px}
+  .calendar-day .day-status{font-size:9px}
+  .calendar-header h3{font-size:19px}
+  .login{margin:5vh 14px;padding:22px}
+}
+</style>
+</head>
 <body>
+
 <div id="auth" class="login">
- <div class="eyebrow">ESPAÇO DE BELEZA</div><h1>Daniele Ribeiro<br>Nail Design</h1>
- <p class="muted">Entre ou crie sua conta para acessar sua agenda.</p>
- <label>E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com">
- <label>Senha</label><input id="password" type="password" placeholder="Mínimo de 6 caracteres">
- <div class="row" style="margin-top:16px"><button onclick="login()">Entrar</button><button onclick="signup()" style="background:#b58a4b">Criar conta</button></div>
- <p id="authmsg" class="muted"></p>
+  <div class="eyebrow">ESPAÇO DE BELEZA</div>
+  <h1>Daniele Ribeiro<br>Nail Design</h1>
+  <p class="muted">Entre ou crie sua conta para acessar sua agenda.</p>
+  <label for="email">E-mail</label>
+  <input id="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com">
+  <label for="password">Senha</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres">
+  <div class="login-actions">
+    <button type="button" onclick="login()">Entrar</button>
+    <button type="button" onclick="signup()" style="background:#b58a4b">Criar conta</button>
+  </div>
+  <p id="authmsg" class="form-message" role="status"></p>
 </div>
+
 <div id="app" class="layout" style="display:none">
-<aside class="side"><div class="brand">Daniele Ribeiro<br>Nail Design</div><div class="sub">GESTÃO COM ELEGÂNCIA</div>
-<nav>
-<button class="active" data-page="inicio">◆ Visão geral</button><button data-page="agenda">▦ Agenda</button><button data-page="clientes">♙ Clientes</button><button data-page="servicos">✧ Procedimentos</button><button data-page="financeiro">◇ Financeiro</button>
-</nav><button onclick="logout()" style="margin-top:22px;background:#403630">Sair da conta</button></aside>
-<main>
-<div class="top"><div><div class="eyebrow">PAINEL DE CONTROLE</div><div class="title" id="pagetitle">Visão geral</div></div><span class="pill" id="syncstatus">Conectando...</span></div>
-<section id="inicio" class="page active">
-<div class="cards"><div class="card">Agendamentos<div class="metric" id="mAg">0</div></div><div class="card">Clientes<div class="metric" id="mCl">0</div></div><div class="card">Procedimentos<div class="metric" id="mPr">6</div></div><div class="card">Receita registrada<div class="metric" id="mRe">R$ 0</div></div></div>
-<div class="panel"><h3>Bem-vinda!</h3><p class="muted">Organize seus horários, clientes, procedimentos e entradas financeiras em um só lugar.</p><p><b>Procedimentos cadastrados:</b> Alongamento em gel, Banho de gel, Esmaltação em gel, Manutenção, Manicure e pedicure e Nail art.</p></div></section>
-<section id="agenda" class="page"><div class="panel"><h3>Novo agendamento</h3><div class="row"><div><label>Cliente</label><input id="agcliente" placeholder="Nome da cliente"></div><div><label>Procedimento</label><select id="agserv"><option>Alongamento em gel</option><option>Banho de gel</option><option>Esmaltação em gel</option><option>Manutenção</option><option>Manicure e pedicure</option><option>Nail art</option></select></div></div><div class="row"><div><label>Data</label><input id="agdata" type="date"></div><div><label>Horário</label><input id="aghora" type="time"></div><div><label>Valor (R$)</label><input id="agvalor" type="number" min="0" step=".01"></div></div><button onclick="addItem('agendamentos',{cliente:val('agcliente'),servico:val('agserv'),data:val('agdata'),hora:val('aghora'),valor:Number(val('agvalor')||0)})">Salvar agendamento</button></div><div class="panel"><h3>Agenda cadastrada</h3><div id="aglist"></div></div></section>
-<section id="clientes" class="page"><div class="panel"><h3>Cadastrar cliente</h3><div class="row"><div><label>Nome</label><input id="clnome"></div><div><label>WhatsApp</label><input id="clfone"></div></div><label>Observações</label><textarea id="clobs"></textarea><button onclick="addItem('clientes',{nome:val('clnome'),telefone:val('clfone'),observacoes:val('clobs')})">Salvar cliente</button></div><div class="panel"><h3>Clientes</h3><div id="cllist"></div></div></section>
-<section id="servicos" class="page"><div class="panel"><h3>Procedimentos</h3><p>Os procedimentos iniciais do estúdio:</p><ul><li>Alongamento em gel</li><li>Banho de gel</li><li>Esmaltação em gel</li><li>Manutenção</li><li>Manicure e pedicure</li><li>Nail art</li></ul><p class="muted">Você poderá cadastrar valores no agendamento.</p></div></section>
-<section id="financeiro" class="page"><div class="panel"><h3>Lançamento financeiro</h3><div class="row"><div><label>Descrição</label><input id="fdesc"></div><div><label>Tipo</label><select id="ftipo"><option>Entrada</option><option>Saída</option></select></div><div><label>Valor (R$)</label><input id="fvalor" type="number" min="0" step=".01"></div></div><button onclick="addItem('financeiro',{descricao:val('fdesc'),tipo:val('ftipo'),valor:Number(val('fvalor')||0),data:new Date().toISOString().slice(0,10)})">Salvar lançamento</button></div><div class="panel"><h3>Movimentações</h3><div id="flist"></div></div></section>
-</main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+  <aside class="side">
+    <div class="brand">Daniele Ribeiro<br>Nail Design</div>
+    <div class="sub">GESTÃO COM ELEGÂNCIA</div>
+    <nav aria-label="Menu principal">
+      <button type="button" class="active" data-page="inicio">◆ Visão geral</button>
+      <button type="button" data-page="agenda">▦ Agenda</button>
+      <button type="button" data-page="clientes">♙ Clientes</button>
+      <button type="button" data-page="servicos">✧ Procedimentos</button>
+      <button type="button" data-page="financeiro">◇ Financeiro</button>
+    </nav>
+    <button type="button" onclick="logout()" style="margin-top:22px;background:#403630">Sair da conta</button>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <div class="eyebrow">PAINEL DE CONTROLE</div>
+        <div class="title" id="pagetitle">Visão geral</div>
+      </div>
+      <span class="pill" id="syncstatus">Aguardando acesso</span>
+    </div>
+
+    <section id="inicio" class="page active">
+      <div class="cards">
+        <div class="card">Agendamentos<div class="metric" id="mAg">0</div></div>
+        <div class="card">Clientes<div class="metric" id="mCl">0</div></div>
+        <div class="card">Procedimentos<div class="metric" id="mPr">6</div></div>
+        <div class="card">Receita registrada<div class="metric" id="mRe">R$ 0,00</div></div>
+      </div>
+      <div class="panel">
+        <h3>Bem-vinda!</h3>
+        <p class="muted">Organize seus horários, clientes, procedimentos e entradas financeiras em um só lugar.</p>
+        <p><b>Procedimentos cadastrados:</b> Alongamento em gel, Banho de gel, Esmaltação em gel, Manutenção, Manicure e pedicure e Nail art.</p>
+      </div>
+    </section>
+
+    <section id="agenda" class="page">
+      <div class="calendar-panel">
+        <div class="calendar-header">
+          <h3 id="calendarMonth">Mês</h3>
+          <div class="calendar-nav">
+            <button type="button" onclick="changeMonth(-1)" aria-label="Mês anterior">‹</button>
+            <button type="button" onclick="changeMonth(1)" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="calendar-weekdays">
+          <div>SEG</div><div>TER</div><div>QUA</div><div>QUI</div><div>SEX</div><div>SÁB</div><div>DOM</div>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="calendar-legend">
+          <div class="legend-item"><span class="legend-dot dot-green"></span>Sem agendamento</div>
+          <div class="legend-item"><span class="legend-dot dot-gold"></span>Com agendamento</div>
+          <div class="legend-item"><span class="legend-dot dot-gray"></span>Espaços de outro mês</div>
+        </div>
+        <div class="selected-day-panel">
+          <h4 id="selectedDayTitle">Agendamentos do dia</h4>
+          <div id="selectedDayAppointments"></div>
+          <button type="button" class="calendar-add" onclick="focusNewAppointment()">+ Novo agendamento nesta data</button>
+        </div>
+      </div>
+
+      <div class="panel" id="newAppointmentPanel">
+        <h3>Novo agendamento</h3>
+        <div class="row">
+          <div><label for="agcliente">Cliente</label><input id="agcliente" placeholder="Nome da cliente"></div>
+          <div>
+            <label for="agserv">Procedimento</label>
+            <select id="agserv">
+              <option>Alongamento em gel</option><option>Banho de gel</option>
+              <option>Esmaltação em gel</option><option>Manutenção</option>
+              <option>Manicure e pedicure</option><option>Nail art</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="agdata">Data</label><input id="agdata" type="date"></div>
+          <div><label for="aghora">Horário</label><input id="aghora" type="time"></div>
+          <div><label for="agvalor">Valor (R$)</label><input id="agvalor" type="number" min="0" step="0.01" placeholder="0,00"></div>
+        </div>
+        <button type="button" onclick="saveAppointment()">Salvar agendamento</button>
+      </div>
+
+      <div class="panel">
+        <h3>Agenda cadastrada</h3>
+        <div id="aglist"></div>
+      </div>
+    </section>
+
+    <section id="clientes" class="page">
+      <div class="panel">
+        <h3>Cadastrar cliente</h3>
+        <div class="row">
+          <div><label for="clnome">Nome</label><input id="clnome"></div>
+          <div><label for="clfone">WhatsApp</label><input id="clfone"></div>
+        </div>
+        <label for="clobs">Observações</label>
+        <textarea id="clobs"></textarea>
+        <button type="button" onclick="saveClient()">Salvar cliente</button>
+      </div>
+      <div class="panel"><h3>Clientes</h3><div id="cllist"></div></div>
+    </section>
+
+    <section id="servicos" class="page">
+      <div class="panel">
+        <h3>Procedimentos</h3>
+        <p>Os procedimentos iniciais do estúdio:</p>
+        <ul>
+          <li>Alongamento em gel</li><li>Banho de gel</li><li>Esmaltação em gel</li>
+          <li>Manutenção</li><li>Manicure e pedicure</li><li>Nail art</li>
+        </ul>
+        <p class="muted">Os valores podem ser informados em cada agendamento.</p>
+      </div>
+    </section>
+
+    <section id="financeiro" class="page">
+      <div class="panel">
+        <h3>Lançamento financeiro</h3>
+        <div class="row">
+          <div><label for="fdesc">Descrição</label><input id="fdesc"></div>
+          <div><label for="ftipo">Tipo</label><select id="ftipo"><option>Entrada</option><option>Saída</option></select></div>
+          <div><label for="fvalor">Valor (R$)</label><input id="fvalor" type="number" min="0" step="0.01"></div>
+        </div>
+        <button type="button" onclick="saveFinance()">Salvar lançamento</button>
+      </div>
+      <div class="panel"><h3>Movimentações</h3><div id="flist"></div></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
-const cfg=window.APP_CONFIG||{};let sb=null,user=null,data={agendamentos:[],clientes:[],financeiro:[]};
-const val=id=>document.getElementById(id).value;
-function msg(t){document.getElementById('authmsg').textContent=t}
-function initClient(){if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('COLOQUE')){sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);return true}return false}
-async function signup(){if(!initClient()){msg('Configure o Supabase seguindo o LEIA-ME.txt antes de criar sua conta.');return}let {error}=await sb.auth.signUp({email:val('email'),password:val('password')});msg(error?error.message:'Conta criada! Confira seu e-mail para confirmar o cadastro.')}
-async function login(){if(!initClient()){msg('Configure o Supabase seguindo o LEIA-ME.txt antes de entrar.');return}let {data:d,error}=await sb.auth.signInWithPassword({email:val('email'),password:val('password')});if(error){msg(error.message);return}user=d.user;document.getElementById('auth').style.display='none';document.getElementById('app').style.display='grid';await loadAll()}
-async function logout(){if(sb)await sb.auth.signOut();location.reload()}
-async function loadAll(){for(let t of Object.keys(data)){let {data:r,error}=await sb.from(t).select('payload').eq('user_id',user.id);if(!error)data[t]=(r||[]).map(x=>x.payload)}document.getElementById('syncstatus').textContent='Sincronizado';render()}
-async function addItem(table,obj){if(!obj||Object.values(obj).some(x=>x===''||x===null)) {alert('Preencha os campos.');return}let {error}=await sb.from(table).insert({user_id:user.id,payload:obj});if(error){alert(error.message);return}data[table].push(obj);render();alert('Salvo e sincronizado!')}
-function render(){mAg.textContent=data.agendamentos.length;mCl.textContent=data.clientes.length;let total=data.financeiro.reduce((s,x)=>s+(x.tipo==='Entrada'?x.valor:-x.valor),0);mRe.textContent=total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});aglist.innerHTML=table(data.agendamentos,['cliente','servico','data','hora','valor']);cllist.innerHTML=table(data.clientes,['nome','telefone','observacoes']);flist.innerHTML=table(data.financeiro,['descricao','tipo','valor','data'])}
-function table(arr,keys){if(!arr.length)return '<p class="muted">Nenhum registro ainda.</p>';return '<table><tr>'+keys.map(k=>'<th>'+k+'</th>').join('')+'</tr>'+arr.map(o=>'<tr>'+keys.map(k=>'<td>'+String(o[k]??'')+'</td>').join('')+'</tr>').join('')+'</table>'}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');pagetitle.textContent=b.textContent.trim()});
-</script></body></html>
+'use strict';
+
+const cfg = window.APP_CONFIG || {};
+let sb = null;
+let user = null;
+let data = {agendamentos: [], clientes: [], financeiro: []};
+
+const $ = id => document.getElementById(id);
+const val = id => $(id).value;
+
+let calendarDate = new Date();
+let selectedDate = localDateKey(new Date());
+
+function localDateKey(date) {
+  return date.getFullYear() + '-' +
+    String(date.getMonth() + 1).padStart(2, '0') + '-' +
+    String(date.getDate()).padStart(2, '0');
+}
+
+function formatDate(key) {
+  if (!key) return '';
+  const [year, month, day] = key.split('-');
+  return `${day}/${month}/${year}`;
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+function msg(text) {
+  $('authmsg').textContent = text;
+}
+
+function initClient() {
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+    msg('Não foi possível carregar a configuração do Supabase. Confira o arquivo config.js.');
+    return false;
+  }
+  if (!sb) sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  return true;
+}
+
+async function signup() {
+  if (!initClient()) return;
+  const email = val('email').trim();
+  const password = val('password');
+  if (!email || password.length < 6) {
+    msg('Informe um e-mail válido e uma senha com pelo menos 6 caracteres.');
+    return;
+  }
+  const {error} = await sb.auth.signUp({email, password});
+  msg(error ? error.message : 'Conta criada! Confira seu e-mail para confirmar o cadastro.');
+}
+
+async function login() {
+  if (!initClient()) return;
+  const email = val('email').trim();
+  const password = val('password');
+  if (!email || !password) {
+    msg('Informe seu e-mail e sua senha.');
+    return;
+  }
+  const {data: authData, error} = await sb.auth.signInWithPassword({email, password});
+  if (error) {
+    msg(error.message);
+    return;
+  }
+  user = authData.user;
+  $('auth').style.display = 'none';
+  $('app').style.display = 'grid';
+  $('syncstatus').textContent = 'Carregando...';
+  await loadAll();
+}
+
+async function logout() {
+  if (sb) await sb.auth.signOut();
+  location.reload();
+}
+
+async function loadAll() {
+  for (const tableName of Object.keys(data)) {
+    const {data: rows, error} = await sb.from(tableName)
+      .select('payload')
+      .eq('user_id', user.id);
+    if (error) {
+      console.error('Erro ao carregar ' + tableName, error);
+      $('syncstatus').textContent = 'Erro ao sincronizar';
+      alert('Não foi possível carregar ' + tableName + ': ' + error.message);
+      return;
+    }
+    data[tableName] = (rows || []).map(row => row.payload || {});
+  }
+  $('syncstatus').textContent = 'Sincronizado';
+  render();
+}
+
+async function addItem(tableName, object) {
+  if (!user || !sb) {
+    alert('Entre na sua conta antes de salvar.');
+    return false;
+  }
+  const {error} = await sb.from(tableName).insert({
+    user_id: user.id,
+    payload: object
+  });
+  if (error) {
+    alert('Não foi possível salvar: ' + error.message);
+    return false;
+  }
+  data[tableName].push(object);
+  render();
+  return true;
+}
+
+async function saveAppointment() {
+  const object = {
+    cliente: val('agcliente').trim(),
+    servico: val('agserv'),
+    data: val('agdata'),
+    hora: val('aghora'),
+    valor: Number(val('agvalor') || 0)
+  };
+  if (!object.cliente || !object.data || !object.hora) {
+    alert('Preencha cliente, data e horário.');
+    return;
+  }
+  const saved = await addItem('agendamentos', object);
+  if (saved) {
+    $('agcliente').value = '';
+    $('aghora').value = '';
+    $('agvalor').value = '';
+    selectedDate = object.data;
+    const [year, month] = selectedDate.split('-').map(Number);
+    calendarDate = new Date(year, month - 1, 1);
+    renderCalendar();
+    alert('Agendamento salvo e sincronizado!');
+  }
+}
+
+async function saveClient() {
+  const object = {
+    nome: val('clnome').trim(),
+    telefone: val('clfone').trim(),
+    observacoes: val('clobs').trim()
+  };
+  if (!object.nome) {
+    alert('Informe o nome da cliente.');
+    return;
+  }
+  const saved = await addItem('clientes', object);
+  if (saved) {
+    $('clnome').value = '';
+    $('clfone').value = '';
+    $('clobs').value = '';
+    alert('Cliente cadastrada e sincronizada!');
+  }
+}
+
+async function saveFinance() {
+  const object = {
+    descricao: val('fdesc').trim(),
+    tipo: val('ftipo'),
+    valor: Number(val('fvalor') || 0),
+    data: localDateKey(new Date())
+  };
+  if (!object.descricao || !object.valor || object.valor < 0) {
+    alert('Informe a descrição e um valor maior que zero.');
+    return;
+  }
+  const saved = await addItem('financeiro', object);
+  if (saved) {
+    $('fdesc').value = '';
+    $('fvalor').value = '';
+    alert('Lançamento salvo e sincronizado!');
+  }
+}
+
+function render() {
+  $('mAg').textContent = data.agendamentos.length;
+  $('mCl').textContent = data.clientes.length;
+  const total = data.financeiro.reduce((sum, item) =>
+    sum + (item.tipo === 'Entrada' ? Number(item.valor || 0) : -Number(item.valor || 0)), 0);
+  $('mRe').textContent = total.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+  $('aglist').innerHTML = table(data.agendamentos, ['cliente','servico','data','hora','valor']);
+  $('cllist').innerHTML = table(data.clientes, ['nome','telefone','observacoes']);
+  $('flist').innerHTML = table(data.financeiro, ['descricao','tipo','valor','data']);
+  renderCalendar();
+}
+
+function table(rows, keys) {
+  if (!rows.length) return '<p class="muted">Nenhum registro ainda.</p>';
+  return '<div class="table-wrap"><table><thead><tr>' +
+    keys.map(key => '<th>' + escapeHTML(key) + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    rows.map(row => '<tr>' + keys.map(key =>
+      '<td>' + escapeHTML(row[key] ?? '') + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>';
+}
+
+/* CALENDÁRIO MENSAL */
+function changeMonth(amount) {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + amount, 1);
+  renderCalendar();
+}
+
+function selectCalendarDate(dateKey) {
+  selectedDate = dateKey;
+  $('agdata').value = dateKey;
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  $('calendarMonth').textContent = calendarDate.toLocaleDateString('pt-BR', {
+    month: 'long', year: 'numeric'
+  });
+
+  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = localDateKey(new Date());
+  let html = '';
+
+  for (let i = 0; i < firstWeekday; i++) {
+    html += '<div class="calendar-day other-month" aria-hidden="true"></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateKey = localDateKey(new Date(year, month, day));
+    const appointments = data.agendamentos.filter(item => item.data === dateKey);
+    const booked = appointments.length > 0;
+    let classes = 'calendar-day ' + (booked ? 'booked' : 'available');
+    if (dateKey === selectedDate) classes += ' selected';
+    if (dateKey === today) classes += ' today';
+    const status = booked ? appointments.length + (appointments.length === 1 ? ' agend.' : ' agend.') : 'Livre';
+
+    html += `<button type="button" class="${classes}" data-date="${dateKey}" aria-label="${day} de ${month + 1}, ${booked ? appointments.length + ' agendamentos' : 'sem agendamento'}">
+      <span class="day-number">${day}</span>
+      <span class="day-status">${status}</span>
+    </button>`;
+  }
+
+  const usedCells = firstWeekday + daysInMonth;
+  const trailingCells = (7 - (usedCells % 7)) % 7;
+  for (let i = 0; i < trailingCells; i++) {
+    html += '<div class="calendar-day other-month" aria-hidden="true"></div>';
+  }
+
+  $('calendarGrid').innerHTML = html;
+  $('calendarGrid').querySelectorAll('[data-date]').forEach(button => {
+    but
